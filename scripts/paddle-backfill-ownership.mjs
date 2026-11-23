@@ -1,3 +1,5 @@
+import { paddleCsvRows } from "./paddle-csv.mjs";
+
 // Production IDs and precedence match website/shared/product_ids.ts and
 // website/utils/paddleTier.ts. Paddle's sandbox uses different product IDs.
 const productTiers = new Map([
@@ -30,65 +32,13 @@ const oneTimeTypes = new Set([
   "invoice",
 ]);
 
-function* csvRows(source) {
-  if (typeof source !== "string" || /[\u0000\uFFFD]/u.test(source)) {
-    throw new Error("Expected a UTF-8 CSV text file.");
-  }
-  const input = source.replace(/^\uFEFF/, "");
-  const headerLine = input
-    .trimStart()
-    .split(/[\r\n]/, 1)[0]
-    .replace(/"(?:[^"]|"")*"/g, "");
-  const delimiter =
-    (headerLine.match(/;/g)?.length || 0) > (headerLine.match(/,/g)?.length || 0) ? ";" : ",";
-  let fields = [];
-  let field = "";
-  let quoted = false;
-  let closedQuote = false;
-  for (let i = 0; i <= input.length; i++) {
-    const char = input[i];
-    if (quoted) {
-      if (char === undefined) throw new Error("Unterminated quoted CSV field.");
-      if (char !== '"') field += char;
-      else if (input[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else {
-        quoted = false;
-        closedQuote = true;
-      }
-    } else if (char === delimiter) {
-      fields.push(field.trim());
-      field = "";
-      closedQuote = false;
-    } else if (char === undefined || char === "\r" || char === "\n") {
-      if (fields.length || field.trim() || closedQuote) {
-        fields.push(field.trim());
-        yield fields;
-      }
-      if (char === "\r" && input[i + 1] === "\n") i++;
-      fields = [];
-      field = "";
-      closedQuote = false;
-    } else if (char === '"' && !field && !closedQuote) {
-      quoted = true;
-    } else if (closedQuote && /[ \t]/.test(char)) {
-      continue;
-    } else if (closedQuote || char === '"') {
-      throw new Error("Unexpected character in a quoted CSV field.");
-    } else {
-      field += char;
-    }
-  }
-}
-
 function normalizeHeading(value) {
   return value.toLowerCase().replace(/[ _-]/g, "");
 }
 
 function* records(source, required, optional = [], aliasesOnly = false) {
-  const rows = csvRows(source);
-  const header = rows.next().value;
+  const rows = paddleCsvRows(source);
+  const header = rows.next().value?.fields;
   if (!header) throw new Error("CSV is empty.");
   const headings = header.map(normalizeHeading);
   if (aliasesOnly && headings.length !== 2)
@@ -106,7 +56,7 @@ function* records(source, required, optional = [], aliasesOnly = false) {
     }
   }
   let rowNumber = 1;
-  for (const row of rows) {
+  for (const { fields: row } of rows) {
     rowNumber++;
     if (row.length !== header.length)
       throw new Error(`CSV record ${rowNumber} has an unexpected number of columns.`);
