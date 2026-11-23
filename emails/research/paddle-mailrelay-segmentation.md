@@ -10,15 +10,15 @@ Use the first matching row. For the personal upgrade emails, v1 and v2 each have
 
 | `monolisatier` value | Ownership from active Paddle Classic orders | Black Week email |
 | --- | --- | --- |
-| `unknown` | Ownership still needs verification | [General Black Week offer](../drafts/black-week-2026-trial.md) if eligible under the fallback rule below |
+| `unknown` | Ownership still needs verification | [General Black Week offer](../sent/black-week-2026-trial.md) if eligible under the fallback rule below |
 | `commercial` | Creator `925533` or active Indie, Company or Enterprise subscription (`765053`, `772304`, `772305`) | None |
 | `v3_code_text` | Developer + Text bundle `925532`, or both standalone Code `925531` and Text `926417` | None |
 | `v3_text` | Standalone v3 Text `926417` only among the v3 families | None |
-| `v3_code` | Standalone v3 Developer Code `925531` only among the v3 families | [Add Text to Code](../drafts/black-week-2026-v3-code.md) |
-| `v2` | Basic `798586`, Plus `798587`, or Complete `798588` | [Upgrade from v2](../drafts/black-week-2026-v2.md) |
-| `v1` | Personal `578353`, Plus `638029`, Plus Upgrade `638030`, or Professional `580502` | [Upgrade from v1](../drafts/black-week-2026-v1.md) |
-| `trial` | Current Trial `925530` or legacy Trial `661578` only | [General Black Week offer](../drafts/black-week-2026-trial.md) |
-| `none` | Reconciliation found no active license or trial | [General Black Week offer](../drafts/black-week-2026-trial.md) |
+| `v3_code` | Standalone v3 Developer Code `925531` only among the v3 families | [Add Text to Code](../sent/black-week-2026-v3-code.md) |
+| `v2` | Basic `798586`, Plus `798587`, or Complete `798588` | [Upgrade from v2](../sent/black-week-2026-v2.md) |
+| `v1` | Personal `578353`, Plus `638029`, Plus Upgrade `638030`, or Professional `580502` | [Upgrade from v1](../sent/black-week-2026-v1.md) |
+| `trial` | Current Trial `925530` or legacy Trial `661578` only | [General Black Week offer](../sent/black-week-2026-trial.md) |
+| `none` | Reconciliation found no active license or trial | [General Black Week offer](../sent/black-week-2026-trial.md) |
 
 ## 1. Backfill existing subscribers from the Paddle CSV
 
