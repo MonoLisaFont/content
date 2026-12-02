@@ -1,7 +1,7 @@
 ---
 title: "Comparison of MonoLisa vs. JetBrains Mono"
 published: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-02
 keywords:
   [
     "MonoLisa vs JetBrains Mono",
@@ -91,8 +91,8 @@ The [free trial](https://www.monolisa.dev/buy/trial) includes Regular and Bold w
 
 | Category                     | MonoLisa Code                                | JetBrains Mono                                                                 |
 | ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------ |
-| **Languages (measured)\***   | 593                                          | 358                                                                            |
-| **Writing systems**          | 5 (Latin, Cyrillic, Greek, Hebrew, Armenian) | 3 (Latin, Cyrillic, Greek)                                                     |
+| **Language coverage\***      | 597                                          | 358                                                                            |
+| **Writing systems**          | 6 (Latin, Cyrillic, Greek, Hebrew, Armenian, Georgian) | 3 (Latin, Cyrillic, Greek)                                                     |
 | **Italics**                  | Yes                                          | Yes                                                                            |
 | **Fixed weights**            | 10                                           | 8                                                                              |
 | **Variable axes**            | Weight (`wght`), grade (`GRAD`)              | Weight (`wght`)                                                                |
@@ -107,6 +107,8 @@ The [free trial](https://www.monolisa.dev/buy/trial) includes Regular and Bold w
   <summary>View comparison infographic</summary>
 
   <img src="/images/comparison-monolisa-vs-jetbrains-mono-summary.svg" alt="Summary infographic comparing MonoLisa Code and JetBrains Mono" width="100%" />
+
+  <p>Hyperglot sums speaker estimates for each language and script. The same person can count more than once. The worldwide bar shows the approximate world population.</p>
 </details>
 
 <details>
@@ -122,7 +124,7 @@ To check the weight comparison, we shaped `const count = 100;` at 36 px using Mo
 
 The terminal windows use identical text at a nominal 22 px with 33 px table line spacing, ligatures disabled, and the same theme colors. Powerline separators and standard Unicode block progress bars come from each font's own outlines. Segment backgrounds follow measured glyph advances; missing characters retain the font's missing-glyph outline with no fallback. Actual terminal line-height and fallback settings may change the joins. Regenerate with `node scripts/render-comparison-svgs.mjs scripts/comparison-fonts.local.json --terminal-only`.
 
-\* Language counts use [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot), run locally with primary orthographies, living languages, and base-character support. Shaping is disabled. The command was:
+\* We measured the upright MonoLisa Code 3.001 font with [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot). It checks the base characters of living languages’ primary orthographies with shaping disabled. A language counts once for each script it matches. Version 3.001 adds four matches in the Georgian script (Georgian, Laz, Mingrelian, and Svan).
 
 ```bash
 .venv-hyperglot/bin/hyperglot --no-shaping --orthography primary --status living --check base <font-file>

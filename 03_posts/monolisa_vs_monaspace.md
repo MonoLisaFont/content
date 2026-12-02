@@ -1,7 +1,7 @@
 ---
 title: "Comparison of MonoLisa vs. Monaspace Neon"
 published: 2026-09-09
-updated: 2026-10-06
+updated: 2026-12-02
 keywords:
   [
     "MonoLisa vs Monaspace",
@@ -74,8 +74,8 @@ This table compares MonoLisa Code with Monaspace Neon v1.400.
 
 | Category                     | MonoLisa Code                                           | Monaspace Neon                                                         |
 | ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Languages (measured)\***   | 593                                                     | 368                                                                    |
-| **Writing systems**          | 5 (Latin, Cyrillic, Greek, Hebrew, Armenian)            | 3 (Latin, Cyrillic, Greek)                                             |
+| **Language coverage\***      | 597                                                     | 368                                                                    |
+| **Writing systems**          | 6 (Latin, Cyrillic, Greek, Hebrew, Armenian, Georgian)  | 3 (Latin, Cyrillic, Greek)                                             |
 | **Italic forms**             | Redrawn letterforms with stronger contrast from upright | Neon: designed obliques that stay closer to upright forms              |
 | **Fixed weights**            | 10                                                      | 7 in measured Neon family                                              |
 | **Variable axes**            | Weight (`wght`), grade (`GRAD`)                         | Weight (`wght`), width (`wdth`), slant (`slnt`)                        |
@@ -91,7 +91,7 @@ This table compares MonoLisa Code with Monaspace Neon v1.400.
 
   <img src="/images/comparison-monolisa-vs-monaspace-summary.svg" alt="Summary infographic comparing MonoLisa Code and Monaspace Neon" width="100%" />
 
-  <p>The infographic uses Monaspace Neon v1.400. Speaker totals are estimates from Hyperglot's supported language/script entries and may count speakers more than once; the worldwide bar is an approximate population reference.</p>
+  <p>The infographic uses Monaspace Neon v1.400. Hyperglot sums speaker estimates for each language and script. The same person can count more than once. The worldwide bar shows the approximate world population.</p>
 </details>
 
 <details>
@@ -99,7 +99,7 @@ This table compares MonoLisa Code with Monaspace Neon v1.400.
 
 The terminal windows use identical text at a nominal 22 px with 33 px table line spacing, ligatures disabled, and the same theme colors. Powerline separators and standard Unicode block progress bars come from each font's own outlines. Segment backgrounds follow measured glyph advances; missing characters retain the font's missing-glyph outline with no fallback. Actual terminal line-height and fallback settings may change the joins. Regenerate with `node scripts/render-comparison-svgs.mjs scripts/comparison-fonts.local.json --terminal-only`.
 
-\* Language counts use [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot), run locally with primary orthographies, living languages, and base-character support. Shaping is disabled. The command was:
+\* We measured the upright MonoLisa Code 3.001 font with [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot). It checks the base characters of living languages’ primary orthographies with shaping disabled. A language counts once for each script it matches. Version 3.001 adds four matches in the Georgian script (Georgian, Laz, Mingrelian, and Svan). The code specimens use MonoLisa Code 3.000.
 
 ```bash
 .venv-hyperglot/bin/hyperglot --no-shaping --orthography primary --status living --check base <font-file>

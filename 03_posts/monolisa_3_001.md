@@ -1,7 +1,7 @@
 ---
 title: "MonoLisa 3.001: Georgian support and refinements"
 published: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-02
 keywords: ["release", "MonoLisa", "Georgian"]
 authors: ["Andrey Okonetchnikov", "Marcus Sterz", "Juho Vepsäläinen"]
 ---
@@ -10,7 +10,7 @@ The first update to [MonoLisa version 3](/posts/monolisa_v3) brings Georgian sup
 
 ## Georgian joins MonoLisa
 
-MonoLisa Code and MonoLisa Text now support the Georgian script and language. This extends the scripts available in both the monospaced family for code and its proportional companion for text.
+The new Georgian characters in MonoLisa Code and MonoLisa Text cover the base alphabets used to write Georgian, Laz, Mingrelian, and Svan in that script.
 
 ![MonoLisa type specimens in Latin, Cyrillic, Greek, Armenian, Hebrew, and the newly added Georgian script](/images/monolisa-georgian-3-001.png)
 

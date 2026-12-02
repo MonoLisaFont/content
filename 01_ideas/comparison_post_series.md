@@ -1,7 +1,7 @@
 ---
 title: "Comparison post series"
 published: 2026-07-03
-updated: 2026-09-25
+updated: 2026-12-02
 keywords: ["typefaces", "coding fonts", "font comparison"]
 authors: ["Juho Vepsäläinen", "Marcus Sterz"]
 ---
@@ -174,18 +174,20 @@ This repository now includes a path-based HarfBuzz renderer:
 ```bash
 node scripts/download-free-comparison-fonts.mjs
 node scripts/inspect-comparison-fonts.mjs scripts/comparison-fonts.local.json
-node scripts/measure-language-coverage.mjs scripts/comparison-fonts.local.json
+node scripts/measure-language-coverage.mjs .font-sources/comparison-coverage.json
 node scripts/measure-repository-activity.mjs
 node scripts/render-comparison-svgs.mjs scripts/comparison-fonts.local.json
 ```
 
 By default, the scripts read `scripts/comparison-fonts.json`. If local filenames differ, create `scripts/comparison-fonts.local.json`; it is ignored by Git. Font binaries should go under `.font-sources/`, which is also ignored by Git.
 
+For the language measurement, copy the specimen configuration to `.font-sources/comparison-coverage.json`. In the copy, set `fonts.monolisa.label` to `MonoLisa Code v3.001` and `fonts.monolisa.regular` to the installed v3.001 `MonoLisaCodeUpright.ttf`. The measurement script resolves relative font paths from the repository root. The specimens use the v3.000 files in the original configuration.
+
 Hyperglot is installed locally in `.venv-hyperglot/`, which is ignored by Git. Recreate it with:
 
 ```bash
 python3 -m venv .venv-hyperglot
-.venv-hyperglot/bin/python -m pip install hyperglot
+.venv-hyperglot/bin/python -m pip install hyperglot==0.8.1
 ```
 
 Expected local font layout:
@@ -248,11 +250,12 @@ Legend:
 - `TBD` means do not publish the claim yet.
 - `Measure` means the public source is not enough; inspect font files or run a Hyperglot/fonttools pass.
 - Language counts use Hyperglot 0.8.1 with primary orthographies, living languages, base character support, and shaping disabled. See `01_ideas/comparison_language_coverage.json`.
+- Hyperglot counts each supported language and script combination. MonoLisa Code v3.001 adds four in the Georgian script (Georgian, Laz, Mingrelian, and Svan).
 - MonoLisa's published language count includes Hyperglot's two Armenian orthographies; MonoLisa has full Armenian support.
 
 | Typeface | Source status | Languages | Scripts / writing systems | Coding ligatures | Italic | Paid | Free trial | Variable option | Stylistic sets | Character variants | Proportional counterpart | Own website | Zero style | Powerline symbols | Box drawing | Equal vertical metrics | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MonoLisa | Measured locally | 593 publishable measured | Latin 496, Cyrillic 88, Hebrew 5, Greek 2, Armenian 2 | Yes | Yes | Yes | Yes | Yes | Yes; `ss01`-`ss15` measured, including `ss01` script variant | Yes; `cv01`-`cv12` measured | Yes, MonoLisa Text | Yes | `zero` feature measured | Yes | Yes | Yes; hhea/OS/2 typo/win metrics align in v3.000 | Measured from MonoLisaCode v3.000: 2105 glyphs, 1784 cmap entries, Hyperglot 593 publishable languages, Powerline 6/6, box drawing 128/128, block elements 32/32. |
+| MonoLisa | Measured locally | 597 language/script matches | Latin 496, Cyrillic 88, Hebrew 5, Georgian 4, Greek 2, Armenian 2 | Yes | Yes | Yes | Yes | Yes | Yes; `ss01`-`ss15` measured, including `ss01` script variant | Yes; `cv01`-`cv12` measured | Yes, MonoLisa Text | Yes | `zero` feature measured | Yes | Yes | Yes; hhea/OS/2 typo/win metrics align in v3.000 | Hyperglot measured language coverage on MonoLisa Code v3.001. The v3.000 specimen has 2105 glyphs, 1784 cmap entries, Powerline 6/6, box drawing 128/128, and block elements 32/32. |
 | JetBrains Mono | Repository release measured | 358 measured | Latin 331, Cyrillic 25, Greek 2 | Yes | Yes | No | N/A | TBD | Yes; `ss01`, `ss02`, `ss19`, `ss20` measured | Yes; `cv01`-`cv12`, `cv14`-`cv20`, `cv99` measured | No obvious counterpart | Yes | `zero` feature measured | Yes | Yes | Yes; hhea/OS/2 typo/win metrics align in v2.304 | Measured from JetBrains Mono v2.304: 1743 glyphs, 1363 cmap entries, Hyperglot 358 languages, Powerline 6/6, box drawing 128/128, block elements 32/32. |
 | Fira Code | Repository release measured | 395 measured | Latin 302, Cyrillic 91, Greek 2 | Yes | No official italic files in v6.2 release archive | No | N/A | Yes | Yes; `ss01`-`ss10` measured | Yes; `cv01`-`cv32` measured | Fira Sans / Fira Mono family relation | Yes | `zero` feature measured | Yes | Yes | Yes; hhea/OS/2 typo/win metrics align in v6.002 | Measured from official Fira Code v6.2 release file: 2030 glyphs, 1586 cmap entries, Hyperglot 395 languages, Powerline 6/6, box drawing 128/128, block elements 32/32. |
 | Cascadia Code | Repository release measured | 513 measured | Latin 421, Cyrillic 50, Arabic 40, Greek 2 | Yes; Cascadia Mono variant disables ligatures | Yes | No | N/A | Yes | Yes; `ss02`, `ss19`, `ss20` measured | TBD | No obvious proportional counterpart | Yes | `zero` feature measured | No in standard Cascadia Code build measured | Yes | No; Win ascent differs from hhea/OS/2 typo in v2407.024 | Measured from Cascadia Code v2407.024: 4319 glyphs, 2426 cmap entries, Hyperglot 513 languages, Powerline 0/6, box drawing 128/128, block elements 32/32. Use PL build if comparing Powerline specifically. |

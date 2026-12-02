@@ -1,7 +1,7 @@
 ---
 title: "Comparison of MonoLisa vs. PragmataPro"
 published: YYYY-MM-DD
-updated: 2026-09-25
+updated: 2026-12-02
 draft: true
 keywords: ["MonoLisa vs PragmataPro", "PragmataPro alternative", "coding fonts", "programming fonts"]
 authors: ["Juho Vepsäläinen", "Marcus Sterz"]
@@ -54,8 +54,8 @@ Deferred until commercial-font access, license terms, and Marcus review are comp
 
 | Category | MonoLisa Code | PragmataPro |
 | --- | --- | --- |
-| **Languages\*** | 593 | Needs licensed-font measurement |
-| **Writing systems** | 5 (Latin, Cyrillic, Greek, Hebrew, Armenian) | Needs licensed-font measurement |
+| **Language coverage\*** | 597 | Needs licensed-font measurement |
+| **Writing systems** | 6 (Latin, Cyrillic, Greek, Hebrew, Armenian, Georgian) | Needs licensed-font measurement |
 | **Italics** | <span style={{ color: "var(--ml-colors-primary, currentColor)" }}>Yes</span> | <span style={{ color: "var(--ml-colors-primary, currentColor)" }}>Yes</span> |
 | **Fixed weights** | 10 | Needs verification by edition |
 | **Variable axes** | 2 (`wght`, `GRAD`) | Needs verification by edition |
@@ -69,7 +69,7 @@ Deferred until commercial-font access, license terms, and Marcus review are comp
 <details>
   <summary>Measurement notes</summary>
 
-\* Language counts use [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot), run locally with primary orthographies, living languages, and base-character support. Shaping is disabled. The command is:
+\* We measured the upright MonoLisa Code 3.001 font with [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot). It checks the base characters of living languages’ primary orthographies with shaping disabled. A language counts once for each script it matches. Version 3.001 adds four matches in the Georgian script (Georgian, Laz, Mingrelian, and Svan).
 
 ```bash
 .venv-hyperglot/bin/hyperglot --no-shaping --orthography primary --status living --check base <font-file>

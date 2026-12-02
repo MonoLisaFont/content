@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-31",
+  "generated": "2026-12-02",
   "tool": "Hyperglot 0.8.1",
   "command": ".venv-hyperglot/bin/hyperglot --no-shaping --orthography primary --status living --check base <font-file>",
   "methodology": "Primary orthographies, living languages, base character support, shaping disabled.",
@@ -15,12 +15,13 @@
   ],
   "fonts": {
     "monolisa": {
-      "label": "MonoLisa Code",
+      "label": "MonoLisa Code v3.001",
       "path": "[system font] MonoLisaCodeUpright.ttf",
-      "totalLanguages": 593,
-      "totalSpeakers": "3.39B",
+      "totalLanguages": 597,
+      "totalSpeakers": "3.40B",
       "scripts": {
         "Latin": 496,
+        "Georgian": 4,
         "Cyrillic": 88,
         "Hebrew": 5,
         "Greek": 2,
@@ -524,6 +525,12 @@
           "Zulu",
           "Zuni",
           "Záparo"
+        ],
+        "Georgian": [
+          "Georgian",
+          "Laz",
+          "Mingrelian",
+          "Svan"
         ],
         "Cyrillic": [
           "Abaza",

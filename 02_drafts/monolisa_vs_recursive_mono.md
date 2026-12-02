@@ -1,7 +1,7 @@
 ---
 title: "Comparison of MonoLisa vs. Recursive Mono"
 published: YYYY-MM-DD
-updated: 2026-09-28
+updated: 2026-12-02
 draft: true
 keywords:
   [
@@ -72,8 +72,8 @@ The [free trial](https://www.monolisa.dev/buy/trial) includes Regular and Bold w
 
 | Category | MonoLisa Code | Recursive Mono |
 | ---------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **Languages\*** | 593 | 345 |
-| **Writing systems** | 5 (Latin, Cyrillic, Greek, Hebrew, Armenian) | 1 (Latin) |
+| **Language coverage\*** | 597 | 345 |
+| **Writing systems** | 6 (Latin, Cyrillic, Greek, Hebrew, Armenian, Georgian) | 1 (Latin) |
 | **Italics** | <span style={{ color: "var(--ml-colors-primary, currentColor)" }}>Yes</span> | <span style={{ color: "var(--ml-colors-primary, currentColor)" }}>Yes</span> |
 | **Fixed weights** | 10 | 2 static Rec Mono Linear weights; variable font spans 8 named mono weights |
 | **Variable axes** | 2 (`wght`, `GRAD`) | 5 (`MONO`, `CASL`, `wght`, `slnt`, `CRSV`) |
@@ -88,6 +88,8 @@ The [free trial](https://www.monolisa.dev/buy/trial) includes Regular and Bold w
   <summary>View comparison infographic</summary>
 
   <img src="/images/comparison-monolisa-vs-recursive-mono-summary.svg" alt="Summary infographic comparing MonoLisa and Recursive Mono" width="100%" />
+
+  <p>Hyperglot sums speaker estimates for each language and script. The same person can count more than once. The worldwide bar shows the approximate world population.</p>
 </details>
 
 <details>
@@ -95,7 +97,7 @@ The [free trial](https://www.monolisa.dev/buy/trial) includes Regular and Bold w
 
 The terminal windows use identical text at a nominal 22 px with 33 px table line spacing, ligatures disabled, and the same theme colors. Powerline separators and standard Unicode block progress bars come from each font's own outlines. Segment backgrounds follow measured glyph advances; missing characters retain the font's missing-glyph outline with no fallback. Actual terminal line-height and fallback settings may change the joins. Regenerate with `node scripts/render-comparison-svgs.mjs scripts/comparison-fonts.local.json --terminal-only`.
 
-\* Language counts use [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot), run locally with primary orthographies, living languages, and base-character support. Shaping is disabled. The command was:
+\* We measured the upright MonoLisa Code 3.001 font with [Hyperglot 0.8.1](https://github.com/rosettatype/hyperglot). It checks the base characters of living languages’ primary orthographies with shaping disabled. A language counts once for each script it matches. Version 3.001 adds four matches in the Georgian script (Georgian, Laz, Mingrelian, and Svan). The code specimens use MonoLisa Code 3.000.
 
 ```bash
 .venv-hyperglot/bin/hyperglot --no-shaping --orthography primary --status living --check base <font-file>

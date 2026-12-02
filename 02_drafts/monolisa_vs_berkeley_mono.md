@@ -1,7 +1,7 @@
 ---
 title: "Comparison of MonoLisa vs. Berkeley Mono"
 published: YYYY-MM-DD
-updated: 2026-10-06
+updated: 2026-12-02
 draft: true
 keywords: ["MonoLisa vs Berkeley Mono", "Berkeley Mono alternative", "coding fonts", "programming fonts"]
 authors: ["Juho Vepsäläinen", "Marcus Sterz"]
@@ -69,7 +69,7 @@ Berkeley's [trial](https://usgraphics.com/catalog/FX-050) swaps slash/backslash 
 | **Coding ligatures** | Yes | Yes |
 | **Saved customization** | Customizer saves feature choices into downloaded files | Standard compiler saves basic choices; Supertype add-on extends controls |
 | **Terminal symbols** | Powerline, box drawing, block elements measured | Documented by vendor; not measured here |
-| **Language coverage** | Latin, Cyrillic, Greek, Hebrew, Armenian measured | See vendor's character coverage; no comparable local measurement |
+| **Language coverage** | Latin, Cyrillic, Greek, Hebrew, Armenian, Georgian | See vendor's character coverage; no comparable local measurement |
 | **Proportional counterpart** | MonoLisa Text, separately or in a bundle | Berkeley Mono is monospaced |
 | **Availability** | Paid; limited free trial | Paid; restricted evaluation trial |
 | **Source** | [MonoLisa](https://www.monolisa.dev/) | [U.S. Graphics](https://usgraphics.com/products/berkeley-mono) |
@@ -85,7 +85,9 @@ This comparison combines our existing MonoLisa measurements with Berkeley's publ
 
 We did not render with the Berkeley trial, inspect the full commercial font, or measure its language coverage, vertical metrics, glyph counts, or shaping. The attributed vector excerpt comes from a public vendor specimen, used to discuss its visible letterforms in code. It is not a matched-size specimen or a test of editor rendering.
 
-The MonoLisa code sample repeats three complete lines from the vendor’s Generic specimen. It uses the local Code upright font, HarfBuzz `hb-view`, weight 400, size 64, and a 76-unit line step in a 798 × 260 SVG. These are our display settings, not inferred Berkeley settings. The comparison retains only the three discussed lines from the vendor SVG, with backgrounds removed and both fonts using the same theme-aware syntax colors for keywords, strings, numbers, and punctuation. The panels are side by side on desktop and stacked on mobile. Regenerate the comparison SVGs with `node scripts/render-berkeley-comparison.mjs <path-to-MonoLisa-Code-upright-font>`. MonoLisa coverage comes from the series data in `01_ideas/comparison_language_coverage.json` and `01_ideas/comparison_typeface_data.csv`.
+The MonoLisa code sample repeats three complete lines from the vendor’s Generic specimen. It uses MonoLisa Code 3.000 upright, HarfBuzz `hb-view`, weight 400, size 64, and a 76-unit line step in a 798 × 260 SVG. These are our display settings, not inferred Berkeley settings. The comparison retains only the three discussed lines from the vendor SVG, with backgrounds removed and both fonts using the same theme-aware syntax colors for keywords, strings, numbers, and punctuation. The panels are side by side on desktop and stacked on mobile. Regenerate the comparison SVGs with `node scripts/render-berkeley-comparison.mjs <path-to-MonoLisa-Code-upright-font>`.
+
+We measured script coverage on Code 3.001 upright with Hyperglot 0.8.1, checking the base characters of living languages’ primary orthographies with shaping disabled. The results are in `01_ideas/comparison_language_coverage.json` and `01_ideas/comparison_typeface_data.csv`.
 
 The detail graphic isolates `r`, `e`, and square brackets from the already attributed Generic excerpt. Positions and display scale are adjusted to inspect each shape; outlines are unchanged. The selected paths are stored in `scripts/berkeley-public-glyph-excerpts.json`.
 
